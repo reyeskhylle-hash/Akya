@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Digital Scrapbook</title>
+    <meta
+      name="description"
+      content="A digital scrapbook for u"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="canvas-layer"></div>
+    <div class="petal-layer" aria-hidden="true"></div>
+
+    <div id="loader" class="overlay overlay--active" aria-label="Loading screen">
+      <div class="loader-frame">
+        <div class="loader-initials">
+          <span>K</span><span>h</span><span>y</span><span>K</span><span>r</span><span>i</span>
+        </div>
+        <p class="loader-text">KhyKri: A Digital Scrapbook</p>
+      </div>
+    </div>
+    <section id="passcode-screen" class="overlay overlay--hidden" aria-labelledby="passcode-title" aria-describedby="passcode-description">
+      <div class="passcode-card glass-card">
+        <div class="passcode-heading">
+          <p class="eyebrow">Hii BB</p>
+          <h1 id="passcode-title">Enter our secret passcode</h1>
+          <p id="passcode-description">Only the two of us can unlock this love letter.</p>
+        </div>
+        <form id="passcode-form" class="passcode-form" autocomplete="off">
+          <div id="passcode-input" class="passcode-display" role="status" aria-live="polite" aria-label="Passcode digits">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="dial-pad" aria-label="Passcode dial pad">
+            <button type="button" class="dial-key" data-digit="1">1</button>
+            <button type="button" class="dial-key" data-digit="2">2</button>
+            <button type="button" class="dial-key" data-digit="3">3</button>
+            <button type="button" class="dial-key" data-digit="4">4</button>
+            <button type="button" class="dial-key" data-digit="5">5</button>
+            <button type="button" class="dial-key" data-digit="6">6</button>
+            <button type="button" class="dial-key" data-digit="7">7</button>
+            <button type="button" class="dial-key" data-digit="8">8</button>
+            <button type="button" class="dial-key" data-digit="9">9</button>
+            <button type="button" class="dial-key dial-key--muted" data-action="clear">Clear</button>
+            <button type="button" class="dial-key" data-digit="0">0</button>
+            <button type="button" class="dial-key dial-key--muted" data-action="backspace">Del</button>
+          </div>
+          <button type="submit" class="btn btn--primary">Unlock</button>
+        </form>
+        <p class="passcode-note">Hint: the date we became a couple, Month/Date/Year.</p>
+      </div>
+    </section>
+
+    <main id="app" class="app hidden" aria-live="polite">
+      <header class="hero-section" id="hero">
+        <div class="hero-copy">
+          <div class="hero-logo-wrap scroll-reveal">
+            <span class="hero-logo">6-26-26</span>
+          </div>
+          <p class="eyebrow scroll-reveal">For my forever ragebaitable pretty baby</p>
+          <h1 class="scroll-reveal">
+            <span>Khrizzia</span>
+          </h1>
+          <p class="hero-lead scroll-reveal">Since January 6, 2025 — the date we became a thing and from that day forward our story continues.</p>
+          <div class="hero-actions scroll-reveal">
+            <a href="#counter" class="btn btn--ghost">Our time together</a>
+            <a href="#gallery" class="btn btn--primary">View the gallery</a>
+          </div>
+        </div>
+        <div class="hero-canvas">
+          <div class="flower flower--one"></div>
+          <div class="flower flower--two"></div>
+          <div class="flower flower--three"></div>
+          <div class="flower flower--four"></div>
+          <div class="flower flower--five"></div>
+          <div class="flower flower--six"></div>
+        </div>
+      </header>
+
+      <section id="counter" class="section counter-section">
+        <div class="section-heading scroll-reveal">
+          <p class="eyebrow">The moments that weave us</p>
+          <h2>Every second is a story</h2>
+        </div>
+        <div class="counter-grid" aria-label="Relationship counter cards">
+          <article class="counter-card glass-card">
+            <span class="counter-value" data-counter="days">0</span>
+            <p>Days together</p>
+          </article>
+          <article class="counter-card glass-card">
+            <span class="counter-value" data-counter="months">0</span>
+            <p>Our month</p>
+          </article>
+          <article class="counter-card glass-card">
+            <span class="counter-value" data-counter="hours">0</span>
+            <p>Hours together</p>
+          </article>
+          <article class="counter-card glass-card">
+            <span class="counter-value" data-counter="minutes">0</span>
+            <p>Minutes together</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" class="section gallery-section">
+        <div class="section-heading scroll-reveal">
+          <p class="eyebrow">Treasured moments</p>
+          <h2>Our little album</h2>
+        </div>
+        <div class="album-viewer" aria-label="Photo album">
+          <div class="album-feature glass-card">
+            <div class="album-feature__photo" id="albumFeaturePhoto"></div>
+            <div class="album-feature__footer">
+              <span id="albumCounter">Photo 1 / 18</span>
+              <div class="album-controls" aria-label="Album controls">
+                <button class="album-control" id="albumPrev" type="button" aria-label="Previous photo">‹</button>
+                <button class="album-control" id="albumNext" type="button" aria-label="Next photo">›</button>
+              </div>
+            </div>
+          </div>
+          <div class="album-strip" aria-label="Scrollable album pages">
+            <!-- Album pages injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <section id="bouquet" class="section bouquet-section">
+        <div class="section-heading scroll-reveal">
+          <p class="eyebrow">A little surprise for you</p>
+          <h2>Flower love and stolen mushroom energy</h2>
+        </div>
+        <div class="bouquet-card glass-card scroll-reveal">
+          <div class="bouquet-grid">
+            <div class="bouquet-art">
+              <img src="assets/images/bouquet-photo.png" alt="Photo of a bouquet" />
+            </div>
+            <div class="bouquet-copy">
+              <p>For my sweetest babyy — I made this digital bouquet in every petal, every color, every memory that makes you shine. I hope it reminds you that even the smallest things are meant to make you smile.</p>
+              <p class="bouquet-note"><strong>Andito rin yung mushroom mo na ninakaw sa gag HAHSHAHAAHSA</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="love-letter" class="section letter-section">
+        <div class="section-heading">
+          <p class="eyebrow">A letter from the heart</p>
+          <h2>Dear Khrizzia</h2>
+        </div>
+        <div class="letter-card glass-card">
+          <div class="letter-paper">
+            <p class="letter-text" id="typewriter"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="open-letters" class="section open-letters-section">
+        <div class="section-heading">
+          <p class="eyebrow">Open when...</p>
+          <h2>Little letters for every feeling</h2>
+        </div>
+        <div class="open-letters-grid">
+          <button class="open-letter-card glass-card" data-key="sad" type="button">Open When You're Sad</button>
+          <button class="open-letter-card glass-card" data-key="miss" type="button">Open When You Miss Me</button>
+          <button class="open-letter-card glass-card" data-key="angry" type="button">Open When You're Angry At Me</button>
+          <button class="open-letter-card glass-card" data-key="motivation" type="button">Open When You Need Motivation</button>
+          <button class="open-letter-card glass-card" data-key="unloved" type="button">Open When You Feel Unloved</button>
+        </div>
+        <div class="letter-modal glass-card hidden" id="openLetterModal" role="dialog" aria-modal="true" aria-labelledby="openLetterTitle">
+          <button class="close-modal" id="closeLetterModal" aria-label="Close letter">×</button>
+          <div class="modal-content">
+            <p class="eyebrow" id="openLetterTitle">A gentle note</p>
+            <p id="openLetterMessage"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reasons" class="section reasons-section">
+        <div class="section-heading">
+          <p class="eyebrow">Why I love you</p>
+          <h2>Fifteen reasons</h2>
+        </div>
+        <div class="reasons-grid" aria-live="polite">
+          <!-- Reason cards injected by JS -->
+        </div>
+        <button id="randomReason" class="btn btn--primary">Reveal a new reason</button>
+      </section>
+
+      <section id="secret" class="section secret-section">
+        <div class="section-heading">
+          <p class="eyebrow">I have a surprise for youu</p>
+          <h2>Tap the golden heart</h2>
+        </div>
+        <div class="secret-card glass-card">
+          <button id="secretButton" class="secret-heart" aria-label="Reveal secret message">❤</button>
+          <p class="secret-note">HHAHSHAHA sana buhay pa ako after this.</p>
+        </div>
+        <div class="surprise-popup glass-card hidden" id="surprisePopup" role="status" aria-live="assertive">
+          <img class="surprise-photo" src="assets/images/album/akya/ea9492a1-dc34-4e77-91eb-fc184cf43f73.jpg" alt="Hidden surprise photo" />
+          <h3>For my forever muse</h3>
+          <p>Every detail, every page, every gentle moment is made with you in mind. I love you more than words can hold Khrizzia.</p>
+          <div class="confetti-layer"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="floating-player" aria-label="Now playing music">
+      <div class="floating-player__art">
+        <span></span>
+      </div>
+      <div class="floating-player__meta">
+        <span>The Ultracheese</span>
+        <small>Arctic Monkeys</small>
+      </div>
+      <button id="playToggle" class="floating-player__button" aria-label="Play or pause music">Play</button>
+      <div class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
